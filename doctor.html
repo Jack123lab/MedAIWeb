@@ -1,0 +1,80 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>医生工作区 | Happy medical AI</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body data-requires-auth="true">
+    <header class="site-header">
+      <nav class="nav" aria-label="主导航">
+        <a class="brand" href="home.html"><span class="brand-mark">H</span><span class="brand-text"><strong>Happy medical AI</strong><span>临床学习与交流平台</span></span></a>
+        <div class="nav-links"><a href="home.html">首页</a><a href="tutorials.html">课程</a><a href="community.html">讨论</a><a class="active" href="doctor.html">医生</a><a href="research.html">成果</a><a href="demos.html">工具</a><a href="contribute.html">投稿</a><a href="auth.html">登录/认证</a><a href="profile.html">个人</a></div>
+      </nav>
+    </header>
+
+    <main>
+      <section id="doctorGate" class="doctor-gate"></section>
+
+      <section class="section compact doctor-workspace">
+        <div class="container doctor-layout">
+          <section class="doctor-panel upload-panel">
+            <div class="console-head light">
+              <div><span class="console-kicker">Clinical Workspace</span><h2>上传医学资料</h2></div>
+              <span class="console-status pale">医生专属</span>
+            </div>
+            <form id="clinicalUploadForm" class="auth-form">
+              <div class="form-split">
+                <label>脱敏病例编号<input id="caseCode" type="text" maxlength="40" placeholder="如 CASE-2026-001，不使用姓名/住院号" required /></label>
+                <label>资料类型<select id="caseType" required><option>手术记录</option><option>影像检查</option><option>检验结果</option><option>病理资料</option><option>随访资料</option></select></label>
+              </div>
+              <div class="form-split">
+                <label>科室<input id="caseDept" type="text" maxlength="40" placeholder="如普外科、骨科、心内科" /></label>
+                <label>日期<input id="caseDate" type="date" /></label>
+              </div>
+              <label>手术照片<input id="surgeryPhotos" type="file" accept="image/*" multiple /></label>
+              <label>检查结果<input id="examReports" type="file" accept="image/*,.pdf,.txt" multiple /></label>
+              <label>病例摘要<textarea id="caseSummary" rows="5" maxlength="1000" placeholder="使用脱敏描述，避免姓名、电话、身份证号、住院号、影像号等信息。"></textarea></label>
+              <label>脱敏说明<textarea id="deidNote" rows="4" maxlength="600" placeholder="说明已删除或替换的字段，例如：姓名、住院号、检查号、具体地址、联系方式。" required></textarea></label>
+              <div class="privacy-panel light">
+                <label class="check-line"><input type="checkbox" required /> 我确认资料已获授权并完成脱敏</label>
+                <span>正式上线时，照片和检查结果应加密上传，并记录访问审计。</span>
+              </div>
+              <button class="btn primary full-width" type="submit">保存为本地演示记录</button>
+            </form>
+            <p id="uploadStatus" class="form-status" role="status"></p>
+          </section>
+
+          <aside class="doctor-panel safety-panel">
+            <h2>脱敏检查清单</h2>
+            <ul class="plain-list strong-list">
+              <li>移除患者姓名、身份证号、手机号、住址。</li>
+              <li>移除住院号、门诊号、检查号、影像号、条码。</li>
+              <li>手术照片需裁剪或遮挡腕带、床头卡、屏幕角落信息。</li>
+              <li>检查报告需遮挡二维码、医院内部编号和签名。</li>
+              <li>仅保留教学、科研讨论所需的最小信息。</li>
+            </ul>
+            <div class="notice compact-notice"><strong>重要：</strong> 当前页面仅为静态原型，文件不会上传服务器。真实业务必须接入后端权限、加密存储、审计日志和删除策略。</div>
+          </aside>
+        </div>
+
+        <div class="container preview-layout">
+          <section class="doctor-panel">
+            <h2>手术照片预览</h2>
+            <div id="photoPreviewGrid" class="media-grid empty-state"><span>选择图片后在此预览</span></div>
+          </section>
+          <section class="doctor-panel">
+            <h2>检查结果文件</h2>
+            <ul id="reportPreviewList" class="file-list empty-state"><li>选择检查结果后在此列出</li></ul>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="container footer-grid"><div><h3>Happy medical AI</h3><p>医生工作区用于演示认证后的医学资料管理流程，真实部署需严格权限和隐私保护。</p></div><div><h4>认证</h4><a href="auth.html">登录/认证</a></div><div><h4>讨论</h4><a href="community.html">讨论区</a></div><div><h4>工具</h4><a href="demos.html">工具</a></div></div></footer>
+  </body>
+</html>
+
+

@@ -1,0 +1,147 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>讨论 | Happy medical AI</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/main.js" defer></script>
+  </head>
+  <body data-requires-auth="true">
+    <header class="site-header">
+      <nav class="nav" aria-label="主导航">
+        <a class="brand" href="home.html"><span class="brand-mark">H</span><span class="brand-text"><strong>Happy medical AI</strong><span>临床学习与交流平台</span></span></a>
+        <div class="nav-links"><a href="home.html">首页</a><a href="tutorials.html">课程</a><a class="active" href="community.html">讨论</a><a href="doctor.html">医生</a><a href="research.html">成果</a><a href="demos.html">工具</a><a href="contribute.html">投稿</a><a href="auth.html">登录/认证</a><a href="profile.html">个人</a></div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-title forum-title">
+        <div class="container forum-title-grid">
+          <div>
+            <p class="eyebrow">Clinical Forum</p>
+            <h1>医学 AI 讨论区</h1>
+            <p>围绕临床文本、指南问答、科研设计、工具使用和合规伦理展开讨论。请使用公开资料或脱敏信息发帖。</p>
+          </div>
+          <a class="btn primary" href="#postForm">发布讨论</a>
+        </div>
+      </section>
+
+      <section class="section compact">
+        <div class="container forum-shell">
+          <aside class="forum-sidebar" aria-label="讨论版块">
+            <section class="forum-block">
+              <h2>讨论版块</h2>
+              <nav class="board-nav filter-group" aria-label="版块筛选">
+                <button class="board-link active" type="button" data-forum-filter="all"><span>全部讨论</span><strong id="countAll">0</strong></button>
+                <button class="board-link" type="button" data-forum-filter="clinical"><span>临床文本</span><strong id="countClinical">0</strong></button>
+                <button class="board-link" type="button" data-forum-filter="guideline"><span>指南问答</span><strong id="countGuideline">0</strong></button>
+                <button class="board-link" type="button" data-forum-filter="research"><span>科研设计</span><strong id="countResearch">0</strong></button>
+                <button class="board-link" type="button" data-forum-filter="tool"><span>工具经验</span><strong id="countTool">0</strong></button>
+                <button class="board-link" type="button" data-forum-filter="ethics"><span>合规伦理</span><strong id="countEthics">0</strong></button>
+              </nav>
+            </section>
+
+            <section class="forum-block warning">
+              <h2>发帖前确认</h2>
+              <ul class="plain-list">
+                <li>不要填写患者姓名、住院号、影像号、联系方式。</li>
+                <li>病例内容请先脱敏，并删除可识别时间线。</li>
+                <li>AI 输出应标注来源和人工审核情况。</li>
+              </ul>
+            </section>
+          </aside>
+
+          <section class="forum-main" aria-label="帖子列表">
+            <div class="forum-toolbar">
+              <div>
+                <h2>最新讨论</h2>
+                <p>列表按发布时间排序，置顶帖用于规则、模板和重要资料。</p>
+                <span id="publishModeStatus" class="publish-mode-status">本地演示模式</span>
+              </div>
+              <div class="forum-tools">
+                <input id="forumSearch" class="forum-search" type="search" placeholder="搜索标题或正文" />
+                <select id="forumSort" class="forum-select" aria-label="排序">
+                  <option value="new">最新发布</option>
+                  <option value="reply">回复最多</option>
+                  <option value="view">浏览最多</option>
+                  <option value="like">点赞最多</option>
+                  <option value="favorite">喜欢最多</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="postList" class="post-list" aria-live="polite"></div>
+            <div class="pagination-bar" aria-label="帖子分页">
+              <button id="prevPage" class="page-btn" type="button">上一页</button>
+              <span id="pageInfo">第 1 页</span>
+              <button id="nextPage" class="page-btn" type="button">下一页</button>
+            </div>
+          </section>
+
+          <aside class="forum-right" aria-label="讨论辅助信息">
+            <section class="post-console" id="postForm">
+              <div class="console-head">
+                <div>
+                  <span class="console-kicker">New Thread</span>
+                  <h2>发布讨论</h2>
+                </div>
+                <span class="console-status">本地草稿</span>
+              </div>
+              <div class="publish-mode" aria-label="发布类型">
+                <button class="mode-chip active" type="button">问题</button>
+                <button class="mode-chip" type="button">经验</button>
+                <button class="mode-chip" type="button">资料</button>
+              </div>
+              <form id="newPostForm" class="post-form">
+                <label>标题<input id="postTitle" type="text" maxlength="80" placeholder="例如：指南问答如何标注证据来源？" required /></label>
+                <div class="form-split">
+                  <label>版块<select id="postCategory" required><option value="clinical">临床文本</option><option value="guideline">指南问答</option><option value="research">科研设计</option><option value="tool">工具经验</option><option value="ethics">合规伦理</option></select></label>
+                  <label>科室/领域<input id="postDept" type="text" maxlength="30" placeholder="如心内科、肿瘤、影像" /></label>
+                </div>
+                <label>正文<textarea id="postBody" rows="7" maxlength="1200" placeholder="请描述问题背景、已尝试方法、希望获得的帮助。请勿输入患者可识别信息。" required></textarea></label>
+                <div class="privacy-panel">
+                  <label class="check-line"><input id="privacyCheck" type="checkbox" required /> 我确认内容不包含患者可识别信息</label>
+                  <span>发布后将出现在当前讨论列表，并保存在本机浏览器。</span>
+                </div>
+                <button class="publish-btn" type="submit">发布到讨论页</button>
+              </form>
+              <p id="postStatus" class="form-status" role="status"></p>
+            </section>
+
+            <section class="forum-block">
+              <h2>热门讨论</h2>
+              <ol class="hot-list">
+                <li><a href="#">如何评估医学 RAG 回答是否可靠</a></li>
+                <li><a href="#">文献总结 Prompt 的常见误区</a></li>
+                <li><a href="#">病历结构化字段该如何设计</a></li>
+              </ol>
+            </section>
+
+            <section class="forum-block">
+              <h2>推荐模板</h2>
+              <pre class="mini-template">问题背景：
+涉及资料：
+已尝试方法：
+期望输出：
+人工审核方式：
+是否脱敏：是</pre>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div><h3>Happy medical AI</h3><p>把真实临床和科研问题整理成可检索、可复用的讨论记录。</p></div>
+        <div><h4>学习</h4><a href="tutorials.html">课程</a></div>
+        <div><h4>工具</h4><a href="demos.html">工具</a></div>
+        <div><h4>投稿</h4><a href="contribute.html">投稿</a></div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+
